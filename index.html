@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Sorting Algorithm Visualizer</h1>
+        
+        <div class="input-section">
+            <div class="input-group">
+                <div class="info-box">Name: Youssef Abdallah Elaraby</div>
+                <div class="info-box">Section: 4</div>
+                <div class="info-box">ID: 2303042</div>
+            </div>
+            
+            <div style="margin-bottom: 15px;">
+                <label style="font-weight: 600; display: block; margin-bottom: 8px;">Current Array:</label>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="arrayInput" placeholder="Enter numbers separated by commas (e.g., 1, 2, 3)" value="64, 34, 25, 12, 22, 11, 90" style="background: white;">
+                    <button class="btn-primary" onclick="generateRandom()">Random Array</button>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <div class="algo-buttons">
+                    <button class="algo-btn active" onclick="selectAlgorithm('bubble')">Bubble Sort</button>
+                    <button class="algo-btn" onclick="selectAlgorithm('merge')">Merge Sort</button>
+                    <button class="algo-btn" onclick="selectAlgorithm('quick')">Quick Sort</button>
+                </div>
+                
+                <button class="btn-primary" onclick="startSort()">Start Sorting</button>
+                <button class="btn-secondary" onclick="reset()">Reset</button>
+                
+                <div class="speed-control">
+                    <label>Speed:</label>
+                    <input type="range" id="speedSlider" min="1" max="100" value="50">
+                    <span id="speedValue">50</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);"></div>
+                <span>Unsorted</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(180deg, #ff6b6b 0%, #ee5a6f 100%);"></div>
+                <span>Comparing</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(180deg, #4ecdc4 0%, #44a08d 100%);"></div>
+                <span>Swapping</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: linear-gradient(180deg, #51cf66 0%, #37b24d 100%);"></div>
+                <span>Sorted</span>
+            </div>
+        </div>
+
+        <div class="visualization-area" id="visualizationArea"></div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <h3>COMPARISONS</h3>
+                <p id="comparisons">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>SWAPS</h3>
+                <p id="swaps">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>TIME COMPLEXITY</h3>
+                <p id="timeComplexity">-</p>
+            </div>
+            <div class="stat-card">
+                <h3>SPACE COMPLEXITY</h3>
+                <p id="spaceComplexity">-</p>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <div id="bubbleInfo" class="algorithm-info active">
+                <h2>Bubble Sort</h2>
+                <p><strong>How it works:</strong> Bubble Sort repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted. Larger elements "bubble" to the end of the array.</p>
+                
+                <div class="code-block">function bubbleSort(arr) {
+    let n = arr.length;
+    for (let i = 0; i < n - 1; i++) {
+        for (let j = 0; j < n - i - 1; j++) {
+            // Compare adjacent elements
+            if (arr[j] > arr[j + 1]) {
+                // Swap if they are in wrong order
+                let temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+    return arr;
+}</div>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n²) - Best: O(n), Average: O(n²), Worst: O(n²)</p>
+                <p><strong>Space Complexity:</strong> O(1)</p>
+            </div>
+
+            <div id="mergeInfo" class="algorithm-info">
+                <h2>Merge Sort</h2>
+                <p><strong>How it works:</strong> Merge Sort is a divide-and-conquer algorithm. It divides the array into two halves, recursively sorts them, and then merges the two sorted halves. The merge operation is the key process that combines two sorted arrays into one sorted array.</p>
+                
+                <div class="code-block">function mergeSort(arr) {
+    if (arr.length <= 1) return arr;
+    
+    // Divide array into two halves
+    const mid = Math.floor(arr.length / 2);
+    const left = arr.slice(0, mid);
+    const right = arr.slice(mid);
+    
+    // Recursively sort both halves
+    return merge(mergeSort(left), mergeSort(right));
+}
+
+function merge(left, right) {
+    let result = [];
+    let i = 0, j = 0;
+    
+    // Merge the two sorted arrays
+    while (i < left.length && j < right.length) {
+        if (left[i] <= right[j]) {
+            result.push(left[i++]);
+        } else {
+            result.push(right[j++]);
+        }
+    }
+    
+    return result.concat(left.slice(i)).concat(right.slice(j));
+}</div>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n log n) - Best, Average, and Worst</p>
+                <p><strong>Space Complexity:</strong> O(n)</p>
+            </div>
+
+            <div id="quickInfo" class="algorithm-info">
+                <h2>Quick Sort</h2>
+                <p><strong>How it works:</strong> Quick Sort picks an element as pivot and partitions the array around the pivot. Elements smaller than pivot go to the left, larger elements go to the right. The process is recursively applied to the sub-arrays. The pivot selection strategy affects performance.</p>
+                
+                <div class="code-block">function quickSort(arr, low = 0, high = arr.length - 1) {
+    if (low < high) {
+        // Partition the array
+        let pivotIndex = partition(arr, low, high);
+        
+        // Recursively sort elements before and after partition
+        quickSort(arr, low, pivotIndex - 1);
+        quickSort(arr, pivotIndex + 1, high);
+    }
+    return arr;
+}
+
+function partition(arr, low, high) {
+    let pivot = arr[high];  // Choose last element as pivot
+    let i = low - 1;
+    
+    for (let j = low; j < high; j++) {
+        if (arr[j] < pivot) {
+            i++;
+            // Swap arr[i] and arr[j]
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+    }
+    // Place pivot in correct position
+    [arr[i + 1], arr[high]] = [arr[high], arr[i + 1]];
+    return i + 1;
+}</div>
+                <p style="margin-top: 15px;"><strong>Time Complexity:</strong> O(n log n) - Best: O(n log n), Average: O(n log n), Worst: O(n²)</p>
+                <p><strong>Space Complexity:</strong> O(log n)</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
